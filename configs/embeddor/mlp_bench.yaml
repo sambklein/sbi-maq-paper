@@ -1,0 +1,5 @@
+---
+_target_: sbi_maq.models.mlp.FlattenEmbedding
+hidden_dim: 128
+output_dim: 64
+dropout: 0.2

@@ -1,0 +1,9 @@
+---
+_target_: sbi.utils.BoxUniform
+
+# Will be computed from data if null
+low:
+high:
+# Or specify explicit bounds
+# low: [0.0, 0.0, 0.0, ...]
+# high: [10.0, 10.0, 10.0, ...]

@@ -1,0 +1,31 @@
+---
+# SBI training parameters
+sbi_bs: 64
+sbi_lr: 1.0e-4
+max_epochs: 50
+schedule_epochs:
+stop_after_epochs: 50
+validation_fraction: 0.1
+
+# Sampling
+n_theta: 20000
+
+# Checkpointing
+from_scratch: false
+checkpoint_interval: 10
+
+# Device
+device: auto  # auto, cuda, cpu
+
+# Gap-based checkpoint selection
+# best_flow.pt is saved only at epochs where val_loss - train_loss <= gap_threshold.
+# If the threshold is never satisfied, falls back to best unconstrained val checkpoint.
+# Set to null to disable (default behaviour: save at best val loss regardless of gap).
+# Inspect the gap panel in flow_training.png from an initial run to choose a value.
+gap_threshold: 0.2
+
+# Differential encoder LR: encoder starts at encoder_lr_factor * flow_lr
+# and ramps to 1.0 * flow_lr over encoder_warmup_frac of total epochs.
+encoder_lr_factor: 0.1
+encoder_warmup_frac: 0.25
+encoder_weight_decay: 0.01

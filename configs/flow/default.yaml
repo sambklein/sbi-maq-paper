@@ -1,0 +1,10 @@
+---
+norm_bound: 3.5
+transform:
+  _target_: sbi_maq.models.flows.spline_inn
+  nstack: 3
+  nodes: 128
+  num_blocks: 2
+  tail_bound: 3.5
+  tails: linear
+  num_bins: 10

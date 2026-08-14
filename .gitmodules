@@ -1,0 +1,6 @@
+[submodule "external/lajer2025Hamiltonian"]
+	path = external/lajer2025Hamiltonian
+	url = https://github.com/sambklein/lajer2025Hamiltonian.git
+[submodule "external/edrixs"]
+	path = external/edrixs
+	url = https://github.com/sambklein/edrixs.git

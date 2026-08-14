@@ -1,0 +1,50 @@
+---
+data:
+  _target_: sbi_maq.data.edrixs.load_data
+  datasets:
+    - /path/to/training/datasets.h5
+  drop_zeros: true
+  n_test: 1
+  norm: none
+  d_omega_slice:
+  # True parameters (EDRIXS defaults)
+  ref_angles:
+    - 5.49641786
+    - 6.70770679
+    - 4.50019582
+    - 2.73981969
+    - 2.3753568
+    - 0.54393056
+    # - 0.0196
+    - 0.033
+    - 11.4642328
+    - 0.123134295
+    - 2.43430409e-08
+    - 1.06109425
+    - -1.02129514
+  # Observed data file
+  data_file: data/NiPS3v2.numpy
+  ref_sample_paths:
+prior:
+  _target_: sbi_maq.priors.smooth_box.SmoothBoxPrior
+  taper_fraction: 0.1
+  f2_index: 0
+  f4_index: 2
+  ratio_mean: 0.625
+  ratio_std: 0.1
+  prior_bounds:
+    - [1.0, 10.0]  # F2_dd
+    - [1.0, 10.0]  # F2_dp
+    - [0.45, 7.0]  # F4_dd
+    - [0.1, 10.0]  # G1_dp
+    - [0.1, 4.0]  # G3_dp
+    - [0.25, 1.0]  # Gam_c
+    - [0.03299, 0.03301]  # sigma (nearly fixed)
+    - [1.0, 20.0]  # soc_c
+    - [0.01, 1.0]  # soc_v_i
+    - [1e-8, 10.5]  # soc_v_n
+    - [0.1, 5.0]  # tenDq
+    - [-10.0, 10.0]  # xoffset
+# Functions of the parameters to compute derived parameters, e.g. for plotting
+param_combinations:
+  _target_: sbi_maq.data.edrixs.param_combinations

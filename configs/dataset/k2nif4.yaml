@@ -1,0 +1,49 @@
+---
+nuisance_param_names: [sigma]
+nuisance_mode: prior_marginal
+data:
+  _target_: sbi_maq.data.k2nif4.load_data
+  datasets: []
+  drop_zeros: true
+  n_test: 1
+  norm: none
+  # Experimental K2NiF4 data (cropped to EI_BOUNDS/ELOSS_BOUNDS in the loader)
+  data_file: external/K2NiF4/data/K2NiF4_LH.hdf
+  ref_sample_paths:
+  # Reference parameter values from K2NiF4.py (scale_dd=0.76, scale_dp=0.87, atomic)
+  # Alphabetical order: F2_dd, F2_dp, F4_dd, G1_dp, G3_dp, Gam_c, eshift, sigma,
+  #                     soc_c, soc_v_i, soc_v_n, tenDq
+  ref_angles:
+    - 9.298  # F2_dd    (12.234 * 0.76)
+    - 6.717  # F2_dp    (7.721  * 0.87)
+    - 5.774  # F4_dd    (7.598  * 0.76)
+    - 5.035  # G1_dp    (5.787  * 0.87)
+    - 2.863  # G3_dp    (3.291  * 0.87)
+    - 0.3  # Gam_c
+    - -4.58  # eshift
+    - 0.03  # sigma    (nuisance midpoint)
+    - 11.507  # soc_c    (atomic)
+    - 0.083  # soc_v_i  (atomic)
+    - 0.102  # soc_v_n  (atomic)
+    - 1.0  # tenDq
+prior:
+  _target_: sbi_maq.priors.k2nif4.K2NiF4SmoothBoxPrior
+noise:
+  type: none
+  n_photons: 1000000
+param_combinations:
+  _target_: sbi_maq.data.k2nif4.param_combinations
+param_labels:
+  F2_dd: $F^{2}_{dd}$ (eV)
+  F4_dd: $F^{4}_{dd}$ (eV)
+  F2_dp: $F^{2}_{dp}$ (eV)
+  G1_dp: $G^{1}_{dp}$ (eV)
+  G3_dp: $G^{3}_{dp}$ (eV)
+  Gam_c: $\Gamma_c$ (eV)
+  sigma: $\sigma$ (eV)
+  soc_c: $\zeta_c$ (eV)
+  soc_v_i: $\zeta_{v,i}$ (eV)
+  soc_v_n: $\zeta_{v,n}$ (eV)
+  tenDq: $10Dq$ (eV)
+  eshift: $\Delta E$ (eV)
+  JH: $J_H$ (eV)

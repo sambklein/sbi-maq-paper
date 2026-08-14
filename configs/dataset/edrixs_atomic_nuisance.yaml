@@ -1,0 +1,76 @@
+---
+nuisance_param_names: [sigma]
+nuisance_mode: prior_marginal
+data:
+  _target_: sbi_maq.data.edrixs.load_data
+  datasets:
+    - /path/to/training/datasets.h5
+  drop_zeros: true
+  n_test: 1
+  norm: none
+  d_omega_slice:
+  # True parameters (EDRIXS defaults)
+  ref_angles:
+    - 5.49641786
+    - 6.70770679
+    - 4.50019582
+    - 2.73981969
+    - 2.3753568
+    - 0.54393056
+    # - 0.0196
+    - 0.033
+    - 11.4642328
+    - 0.123134295
+    - 2.43430409e-08
+    - 1.06109425
+    - -1.02129514
+  # Observed data file
+  data_file: data/NiPS3v2.numpy
+  ref_sample_paths:
+prior:
+  _target_: sbi_maq.priors.atomic_smooth_box.AtomicScaledSmoothBoxPrior
+  # Ni d8 L3 atomic reference values (eV) from edrixs atom database
+  F2_dd_atomic: 12.234
+  F2_dp_atomic: 7.721
+  F4_dd_atomic: 7.598
+  G1_dp_atomic: 5.787
+  G3_dp_atomic: 3.291
+  soc_v_i_atomic: 0.083
+  soc_v_n_atomic: 0.102
+  soc_c_atomic: 11.507
+  # Slater integrals: 0.3x–1.1x atomic => tighter than old broad bounds
+  slater_scale: [0.3, 1.1]
+  # SOC: 0.8x–1.5x atomic (allows near-atomic values)
+  soc_scale: [0.8, 1.5]  # Tighter SOC bounds to focus on near-atomic values
+  # Gam_c: centered on Tom's computed value 0.57 eV, ±0.2 eV width
+  gam_c_center: 0.57
+  gam_c_halfwidth: 0.2
+  # Non-atomic params: explicit bounds
+  sigma_bounds: [0.03, 0.036]  # Some limited spread in sigma
+  # sigma_bounds: [0.01, 0.05]  # Some limited spread in sigma
+  tenDq_bounds: [0.1, 5.0]
+  xoffset_bounds: [-10.0, 10.0]
+  taper_fraction: 0.1
+  ratio_mean: 0.625
+  ratio_std: 0.1
+noise:
+  type: none  # "none" | "poisson" — set to "poisson" to enable online noise augmentation
+  n_photons: 1000000
+# Functions of the parameters to compute derived parameters, e.g. for plotting
+param_combinations:
+  _target_: sbi_maq.data.edrixs.param_combinations
+# LaTeX display labels for parameters and derived parameters
+param_labels:
+  F2_dd: $F^{2}_{dd}$ (eV)
+  F2_dp: $F^{2}_{dp}$ (eV)
+  F4_dd: $F^{4}_{dd}$ (eV)
+  G1_dp: $G^{1}_{dp}$ (eV)
+  G3_dp: $G^{3}_{dp}$ (eV)
+  Gam_c: $\Gamma_c$ (eV)
+  sigma: $\sigma$ (eV)
+  soc_c: $\zeta_c$ (eV)
+  soc_v_i: $\zeta_{v,i}$ (eV)
+  soc_v_n: $\zeta_{v,n}$ (eV)
+  tenDq: $10Dq$ (eV)
+  xoffset: $\Delta \omega_{\mathrm{in}}$ (eV)
+  JH: $J_H$ (eV)

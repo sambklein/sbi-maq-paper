@@ -1,0 +1,19 @@
+---
+executor: slurm
+jobs: 100
+printshellcmds: true
+use-singularity: false
+restart-times: 0
+rerun-incomplete: true
+keep-incomplete: true
+rerun-triggers: mtime
+keep-going: true
+default-resources:
+  - slurm_account=mli:bax@turing
+  - slurm_partition=turing
+  - runtime=540
+  - mem_mb=16000
+  - slurm_extra="--nodes=1 --gpus-per-node=1"
+  - cpus_per_task=1
+# Set default container for all rules
+# container-image: "sbi_bax.sif"

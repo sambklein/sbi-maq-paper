@@ -1,0 +1,32 @@
+---
+defaults:
+  - dataset: edrixs
+  - embeddor: column_vit
+  - flow: default
+  - training: default
+  - _self_
+# Experiment settings
+experiment_name: edrixs_sbi
+seed: 42
+save_sim_samples: false
+# Number of samples to propose for next round of simulations
+n_propose: 1_000
+sir_K: 1024
+# Spectral mask for multi-observation proposals.
+# All fields null = single-obs mode (existing behaviour).
+# Set all four bounds + h5_ref to generate proposals covering the union HPR
+# of p(theta | x_obs) and p(theta | x_masked).
+mask:
+  regions:  # list of {eloss_lo, eloss_hi, omega_lo, omega_hi}; null = single-obs mode
+  h5_ref:
+  always_apply: false  # if true, every training sample gets a mask (no clean observations)
+# Output directory
+measure_dir: results/${experiment_name}
+wandb:
+  enabled: true
+  project: sbi_maq
+  mode: online
+# Multi-round SNPE settings
+snpe:
+  current_round: 0
+  max_rounds: 5

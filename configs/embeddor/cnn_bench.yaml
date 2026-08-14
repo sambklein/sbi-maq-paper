@@ -1,0 +1,10 @@
+---
+_target_: sbi_maq.models.cnns.BasicMobileNet
+in_channels: 1
+channels: [32, 64, 128]
+kernel_sizes: [3, 3, 3]
+strides: [2, 2, 2]
+depthwise: true
+use_batchnorm: true
+global_pool: true
+dropout: 0.2
